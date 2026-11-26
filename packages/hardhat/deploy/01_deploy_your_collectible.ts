@@ -13,13 +13,14 @@ import { artifacts, deployScript } from "../rocketh/deploy.js";
  * Run `yarn account` to check the deployer balance on every network.
  */
 export default deployScript(
-  async ({ deploy, namedAccounts }) => {
+  async ({ deploy, namedAccounts, network }) => {
     const { deployer } = namedAccounts;
 
     await deploy("YourCollectible", {
       account: deployer,
       artifact: artifacts.YourCollectible,
       args: [],
+      ...(network.chain.id === 11155111 ? { gas: 12_000_000n } : {}),
     });
   },
   // Tags are useful if you have multiple deploy files and only want to run one of them.
