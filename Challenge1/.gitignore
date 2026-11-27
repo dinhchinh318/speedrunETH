@@ -1,0 +1,14 @@
+# Environment secrets. Keep example templates in Git.
+**/.env
+**/.env.*
+!**/.env.example
+
+# Installed dependencies and generated build output.
+**/node_modules/
+**/.next/
+**/artifacts/
+**/cache/
+**/dist/
+
+# Local-only assistant permissions.
+challenge-crowdfunding/.claude/settings.local.json
